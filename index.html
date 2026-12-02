@@ -29,6 +29,18 @@
       "priceRange": "$$"
     }
     </script>
+    <style>
+      html { scroll-behavior: smooth; }
+      /* FIXED - Mobile Buttons Will Not Overlap Now */
+      .hero-content { padding: 20px; }
+      .hero-content .btn { display: inline-block; padding: 14px 24px; margin: 8px 5px; border-radius: 8px; text-decoration: none; font-weight: bold; text-align: center; box-sizing: border-box; }
+      .review-form input, .review-form select, .review-form textarea { width:100%; padding:12px; margin:8px 0; border:1px solid #ddd; border-radius:8px; font-size:16px; box-sizing: border-box; }
+      .review-form button { background:#25D366; color:white; border:none; padding:14px; width:100%; border-radius:8px; font-size:17px; font-weight:bold; cursor:pointer; }
+      @media (max-width: 600px) {
+        .hero-content .btn { display: block; width: 100%; margin: 10px 0 !important; }
+        .hero-content h1 { font-size: 26px !important; line-height: 1.4; }
+      }
+    </style>
 </head>
 <body>
     <!-- Navigation Bar -->
@@ -36,25 +48,28 @@
         <nav class="navbar">
            <img src="images/logo.jpg" alt="Huma Enterprises Logo - Pest Control in Rawalpindi" style="width:50px; height:50px; object-fit:cover; border-radius:50%;"> <h2>HUMA ENTERPRISES</h2>
             <ul>
-                <li><a href="index.html">Home</a></li>
-                <li><a href="about.html">About</a></li>
+                <li><a href="#home">Home</a></li>
+                <li><a href="#about">About</a></li>
                 <li><a href="#services">Services</a></li>
+                <li><a href="#reviews">Reviews</a></li>
                 <li><a href="#areas">Areas</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
         </nav>
     </header>
-    <!-- Hero Section -->
-    <section class="hero">
+    <!-- Hero Section - BUTTONS FIXED -->
+    <section id="home" class="hero">
         <div class="hero-content">
             <h1>Professional Pest & Termite Control Services in Rawalpindi & Islamabad</h1>
             <p>Best Pest Control in Rawalpindi & Islamabad. Serving Rawalpindi and Islamabad with professional Termite Control, Fumigation and Water Tank Cleaning for over 15 years.</p>
-            <a href="#services" class="btn">Explore Our Services</a>
-            <a href="https://wa.me/923335642070" class="btn" style="background:#25D366; margin-left:10px;">Call on WhatsApp</a>
+            <div>
+              <a href="#services" class="btn">Explore Our Services</a>
+              <a href="https://wa.me/923335642070" class="btn" style="background:#25D366; color:white;">Call on WhatsApp</a>
+            </div>
         </div>
     </section>
     <!-- ABOUT US SECTION -->
-    <section style="padding: 40px 20px; text-align: center; background: #f9f9f9;">
+    <section id="about" style="padding: 40px 20px; text-align: center; background: #f9f9f9;">
       <h2>About Us - Best Pest Control Company in Rawalpindi & Islamabad</h2>
       <p style="max-width: 700px; margin: auto; font-size: 17px; line-height: 1.7;">
         Huma Enterprises is a trusted company for Pest Control in Rawalpindi and Termite Control in Islamabad. We provide Termite Control, Fumigation Services, Pest Control, Water Tank Cleaning and Waterproofing services for homes, shops, offices and schools.
@@ -131,13 +146,45 @@
       </div>
     </section>
     <!-- REVIEWS SECTION -->
-    <section style="padding: 40px 20px; text-align: center; background: #f9f9f9;">
+    <section id="reviews" style="padding: 40px 20px; text-align: center; background: #f9f9f9;">
       <h2>Customer Reviews - Pest Control in Rawalpindi & Islamabad</h2>
       <p>People of Rawalpindi and Islamabad trust us for Pest Control & Termite Control</p><br>
       <div style="max-width: 800px; margin: auto; text-align: left;">
         <p><b>Ahmed Raza - Rawalpindi</b><br>"There were termites in our house, Huma Enterprises removed them in 1 day. Best Termite Control in Rawalpindi. It has been 6 months now, they have not come back."</p><br>
         <p><b>Fatima Khan - Islamabad</b><br>"Called them for fumigation, team arrived on time and did the work cleanly. Best Fumigation Services in Islamabad. Very good service."</p><br>
         <p><b>Bilal Ahmed - Bahria Town</b><br>"Got water tank cleaned, water is now completely clean. Best Water Tank Cleaning in Rawalpindi. Price was also reasonable."</p>
+      </div>
+      <!-- CUSTOMER GIVE REVIEW FORM - ALL ENGLISH -->
+      <div class="review-form" style="max-width:550px; margin:40px auto 0; background:white; padding:25px; border-radius:12px; border:1px solid #ddd; text-align:left;">
+        <h3 style="text-align:center; margin-top:0;">Give Your Review After Work</h3>
+        <p style="text-align:center; font-size:14px; color:#555;">After completing the work, please share your review here. Your review will be sent to our WhatsApp.</p>
+        <form onsubmit="sendReview(event)">
+          <label>Your Name</label>
+          <input type="text" id="rName" placeholder="e.g. Ahmed Khan" required>
+          <label>Your Area</label>
+          <input type="text" id="rArea" placeholder="e.g. I-9/4 Islamabad" required>
+          <label>Which Service Did You Take?</label>
+          <select id="rService" required>
+            <option value="">Select Service</option>
+            <option>Termite Control</option>
+            <option>Pest Control</option>
+            <option>Fumigation</option>
+            <option>Water Tank Cleaning</option>
+            <option>Waterproofing</option>
+          </select>
+          <label>Rating</label>
+          <select id="rRating" required>
+            <option value="⭐⭐⭐⭐⭐ (5 Stars)">⭐⭐⭐⭐⭐ (5 Stars)</option>
+            <option value="⭐⭐⭐⭐ (4 Stars)">⭐⭐⭐⭐ (4 Stars)</option>
+            <option value="⭐⭐⭐ (3 Stars)">⭐⭐⭐ (3 Stars)</option>
+          </select>
+          <label>Your Review</label>
+          <textarea id="rText" rows="4" placeholder="Write your experience..." required></textarea>
+          <label>Work Photo (Optional)</label>
+          <input type="file" id="rPhoto" accept="image/*">
+          <p style="font-size:13px; color:#777;">Note: Please send your photo separately on WhatsApp. Photo is not attached automatically with this form.</p>
+          <button type="submit">Send Review on WhatsApp</button>
+        </form>
       </div>
     </section>
     <!-- OFFICE LOCATION -->
@@ -158,6 +205,18 @@
         <p>Rawalpindi & Islamabad, Pakistan</p>
         <p>Copyright 2026 Huma Enterprises</p>
     </footer>
+    <script>
+    function sendReview(e){
+      e.preventDefault();
+      var name = document.getElementById('rName').value;
+      var area = document.getElementById('rArea').value;
+      var service = document.getElementById('rService').value;
+      var rating = document.getElementById('rRating').value;
+      var text = document.getElementById('rText').value;
+      var msg = "New Customer Review - Huma Enterprises%0A%0A" + "Name: " + name + "%0A" + "Area: " + area + "%0A" + "Service: " + service + "%0A" + "Rating: " + rating + "%0A" + "Review: " + text;
+      window.open("https://wa.me/923335642070?text=" + msg, "_blank");
+    }
+    </script>
     <script src="js/script.js"></script>
 </body>
 </html>
