@@ -41,6 +41,7 @@ body{font-family:Arial,sans-serif;line-height:1.6;color:#222;background:#f2f7f2}
 .service-detail{max-width:850px;margin:20px auto;text-align:left;background:#fff;padding:22px;border-radius:12px;border:1px solid #eee}
 .review-form input,.review-form select,.review-form textarea{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;font-size:16px;box-sizing:border-box}
 .review-form button{background:#25D366;color:#fff;border:none;padding:14px;width:100%;border-radius:8px;font-size:17px;font-weight:bold;cursor:pointer}
+.review-form button:disabled{opacity:.6;cursor:wait}
 .review-card{background:#fff;padding:18px;border-radius:12px;border:1px solid #ddd;margin-bottom:15px;text-align:left}
 .review-card img{width:100%;max-width:350px;height:220px;object-fit:cover;border-radius:10px;margin-top:10px}
 /* TRUSTED - 11 LOGOS */
@@ -179,16 +180,82 @@ footer p{margin:10px 0}
 <section id="reviews" style="padding:40px 20px;text-align:center;background:#f9f9f9">
 <h2>Customer Reviews - Pest Control in Rawalpindi & Islamabad</h2>
 <p>People of Rawalpindi and Islamabad trust us for Pest Control & Termite Control</p><br>
-<div id="reviewsList" style="max-width:800px;margin:auto;text-align:left"><p id="noReviewMsg" style="text-align:center;color:#777">No reviews yet. Be the first to give your review after work.</p></div>
-<div class="review-form" style="max-width:550px;margin:40px auto 0;background:#fff;padding:25px;border-radius:12px;border:1px solid #ddd;text-align:left"><h3 style="text-align:center">Give Your Review After Work</h3><form onsubmit="sendReview(event)"><label>Your Name</label><input type="text" id="rName" placeholder="e.g. Ahmed Khan" required><label>Your Area</label><input type="text" id="rArea" placeholder="e.g. I-9/4 Islamabad" required><label>Which Service Did You Take?</label><select id="rService" required><option value="">Select Service</option><option>Termite Control</option><option>Pest Control</option><option>Fumigation</option><option>Water Tank Cleaning</option><option>Waterproofing</option></select><label>Rating</label><select id="rRating" required><option>⭐⭐⭐⭐⭐ (5 Stars)</option><option>⭐⭐⭐⭐ (4 Stars)</option><option>⭐⭐⭐ (3 Stars)</option></select><label>Your Review</label><textarea id="rText" rows="4" placeholder="Write your experience..." required></textarea><label>Work Photo (Optional)</label><input type="file" id="rPhoto" accept="image/*"><button type="submit">Submit Review</button></form></div>
+<div id="reviewsList" style="max-width:800px;margin:auto;text-align:left"><p id="noReviewMsg" style="text-align:center;color:#777">Loading reviews...</p></div>
+<div class="review-form" style="max-width:550px;margin:40px auto 0;background:#fff;padding:25px;border-radius:12px;border:1px solid #ddd;text-align:left"><h3 style="text-align:center">Give Your Review After Work</h3><form onsubmit="sendReview(event)"><label>Your Name</label><input type="text" id="rName" placeholder="e.g. Ahmed Khan" required><label>Your Area</label><input type="text" id="rArea" placeholder="e.g. I-9/4 Islamabad" required><label>Which Service Did You Take?</label><select id="rService" required><option value="">Select Service</option><option>Termite Control</option><option>Pest Control</option><option>Fumigation</option><option>Water Tank Cleaning</option><option>Waterproofing</option></select><label>Rating</label><select id="rRating" required><option>⭐⭐⭐⭐⭐ (5 Stars)</option><option>⭐⭐⭐⭐ (4 Stars)</option><option>⭐⭐⭐ (3 Stars)</option></select><label>Your Review</label><textarea id="rText" rows="4" placeholder="Write your experience..." required></textarea><label>Work Photo (Optional)</label><input type="file" id="rPhoto" accept="image/*"><button type="submit" id="submitBtn">Submit Review</button><p id="formMsg" style="text-align:center;color:#16784d;font-weight:bold;margin-top:10px"></p></form></div>
 </section>
 
 <div style="text-align:center;padding:20px;background:#fff;border-radius:10px;margin:20px auto;max-width:700px"><h3>Our Office - Huma Enterprises Pest Control</h3><p style="font-size:17px;line-height:1.7"><b>Huma Enterprises</b><br><i class="fa-solid fa-location-dot" style="color:#22a06b;font-size:20px;margin-right:8px;"></i>Street 34F, House 293, I-9/4, Islamabad<br><i class="fa-solid fa-location-dot" style="color:#22a06b;font-size:20px;margin-right:8px;"></i>Near Pindora Chungi, Rawalpindi<br><br><b>Service Areas:</b> Pest Control in Rawalpindi and Islamabad</p><div style="border-radius:12px;overflow:hidden;border:1px solid #ddd;margin:15px 0"><iframe src="https://maps.google.com/maps?q=Street%2034F%20House%20293%20I-9%2F4%20Islamabad&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="300" style="border:0" loading="lazy"></iframe></div><a href="https://maps.google.com/?q=Street+34F+House+293+I-9%2F4+Islamabad" target="_blank" style="background:#25D366;color:#fff;padding:12px 20px;border-radius:5px;text-decoration:none;display:inline-block">View on Google Map - Street 34F, House 293, I-9/4</a></div>
-
 <footer><h3>Huma Enterprises</h3><p>Pest Control in Rawalpindi | Termite Control in Islamabad | Fumigation Services | Water Tank Cleaning | Waterproofing</p><p>Rawalpindi & Islamabad, Pakistan</p><p>Copyright 2026 Huma Enterprises</p></footer>
 
-<script>
-function sendReview(e){e.preventDefault();var name=document.getElementById('rName').value;var area=document.getElementById('rArea').value;var service=document.getElementById('rService').value;var rating=document.getElementById('rRating').value;var text=document.getElementById('rText').value;var photo=document.getElementById('rPhoto');var noMsg=document.getElementById('noReviewMsg');if(noMsg)noMsg.remove();var card=document.createElement('div');card.className='review-card';var html='<b>'+name+' - '+area+'</b><br>'+rating+'<br><br>"'+text+'"<br><br><small>Service: '+service+'</small>';if(photo.files&&photo.files[0]){html+='<br><img src="'+URL.createObjectURL(photo.files[0])+'">'}card.innerHTML=html;document.getElementById('reviewsList').prepend(card);alert('Thank you! Your review has been posted.');e.target.reset();document.getElementById('reviews').scrollIntoView({behavior:'smooth'});}
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getFirestore, collection, addDoc, getDocs, query, orderBy, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+const firebaseConfig = {
+  apiKey: "AIzaSyA8qzFfT9_w2La877-4XjmLTLtIkAJBBZc",
+  authDomain: "huma-enterprises.firebaseapp.com",
+  projectId: "huma-enterprises",
+  storageBucket: "huma-enterprises.firebasestorage.app",
+  messagingSenderId: "88160331922",
+  appId: "1:88160331922:web:e0f34b6198e1694dfc1e4b"
+};
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+function esc(s){ return String(s||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;"); }
+function makeCard(r){
+  var d=document.createElement("div"); d.className="review-card";
+  var html="<b>"+esc(r.name)+" - "+esc(r.area)+"</b><br>"+esc(r.rating)+"<br><br>\""+esc(r.text)+"\"<br><br><small>Service: "+esc(r.service)+"</small>";
+  if(r.photo){ html+="<br><img src='"+r.photo+"'>"; }
+  d.innerHTML=html; return d;
+}
+async function loadReviews(){
+  var list=document.getElementById("reviewsList");
+  try{
+    var q=query(collection(db,"reviews"), orderBy("createdAt","desc"));
+    var snap=await getDocs(q);
+    list.innerHTML="";
+    if(snap.empty){ list.innerHTML='<p style="text-align:center;color:#777">No reviews yet. Be the first to give your review after work.</p>'; return; }
+    snap.forEach(function(doc){ list.appendChild(makeCard(doc.data())); });
+  }catch(err){ console.log(err); list.innerHTML='<p style="text-align:center;color:#777">No reviews yet. Be the first to give your review after work.</p>'; }
+}
+function readPhotoAsSmallDataURL(file){
+  return new Promise(function(resolve){
+    if(!file){ resolve(""); return; }
+    var reader=new FileReader();
+    reader.onload=function(e){
+      var img=new Image();
+      img.onload=function(){
+        var canvas=document.createElement("canvas");
+        var maxW=600; var scale=Math.min(1, maxW/img.width);
+        canvas.width=img.width*scale; canvas.height=img.height*scale;
+        canvas.getContext("2d").drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL("image/jpeg",0.7));
+      };
+      img.onerror=function(){ resolve(""); };
+      img.src=e.target.result;
+    };
+    reader.onerror=function(){ resolve(""); };
+    reader.readAsDataURL(file);
+  });
+}
+window.sendReview=async function(e){
+  e.preventDefault();
+  var btn=document.getElementById("submitBtn"); var msg=document.getElementById("formMsg");
+  btn.disabled=true; btn.textContent="Posting..."; msg.textContent="";
+  try{
+    var name=document.getElementById("rName").value.trim();
+    var area=document.getElementById("rArea").value.trim();
+    var service=document.getElementById("rService").value;
+    var rating=document.getElementById("rRating").value;
+    var text=document.getElementById("rText").value.trim();
+    var photo=await readPhotoAsSmallDataURL(document.getElementById("rPhoto").files[0]);
+    await addDoc(collection(db,"reviews"),{name:name,area:area,service:service,rating:rating,text:text,photo:photo,createdAt:serverTimestamp()});
+    e.target.reset(); msg.textContent="Thank you! Your review has been posted.";
+    await loadReviews();
+    document.getElementById("reviews").scrollIntoView({behavior:"smooth"});
+  }catch(err){ console.log(err); alert("Error posting review. Please try again. Check Rules are Published."); }
+  btn.disabled=false; btn.textContent="Submit Review";
+};
+loadReviews();
 </script>
 </body>
 </html>
